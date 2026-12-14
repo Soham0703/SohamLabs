@@ -20,6 +20,7 @@ import {
   projectsData,
 } from "@/data/projects";
 import { ProjectDetailHero } from "@/components/projects/ProjectDetailHero";
+import { SentinelAILab } from "@/components/projects/SentinelAILab";
 import { MetricsGrid } from "@/components/projects/MetricsGrid";
 import { ArchitecturePipeline } from "@/components/projects/ArchitecturePipeline";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -111,6 +112,21 @@ export default async function ProjectDetailPage({
     <div className="py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ProjectDetailHero project={project} />
+
+        {project.slug === "sentinelai" ? (
+          <section
+            id="live-lab"
+            className="scroll-mt-16 border-b border-slate-400/12 py-14"
+          >
+            <SectionHeader
+              index="00"
+              eyebrow="Live Inference Lab"
+              title="Interactive fraud risk simulator."
+              description="Send synthetic demo transactions to the live SentinelAI backend on Render to inspect ensemble risk scores, heuristic rules, and TreeSHAP explanations."
+            />
+            <SentinelAILab />
+          </section>
+        ) : null}
 
         {/* Quantitative Metrics */}
         <section className="border-b border-slate-400/12 py-14">
