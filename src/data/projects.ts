@@ -59,8 +59,8 @@ export const projectsData: ProjectItem[] = [
     testSummary:
       "Automated test files in backend/tests/ cover synthetic dataset generation, feature invariants, model artifacts, PyTorch GNN forward pass, TreeSHAP outputs, and FastAPI routes (19 tests documented in project README).",
     githubUrl: "https://github.com/Soham0703/SentinelAI-",
-    liveDemoUrl: null, // Configure your live demo URL if deployed
-    demoStatusNote: "Not deployed (runs locally via FastAPI + Docker Compose)",
+    liveDemoUrl: "https://soham-labs.vercel.app/projects/sentinelai",
+    demoStatusNote: "Live Interactive Demo • Deployed on Vercel",
     recommendedPlatform: "Render / Fly.io (FastAPI + PyTorch) + PostgreSQL",
     architectureStages: [
       {
