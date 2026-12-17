@@ -414,8 +414,8 @@ export const projectsData: ProjectItem[] = [
     testSummary:
       "Automated test files in backend/tests/ cover preprocessing/sequence generation, NASA asymmetric scoring, LSTM forward pass, anomaly scoring, SHAP diagnostics, and FastAPI endpoints.",
     githubUrl: "https://github.com/Soham0703/PredictIQ",
-    liveDemoUrl: null, // Configure your live demo URL if deployed
-    demoStatusNote: "Not deployed (runs locally via FastAPI + Docker Compose)",
+    liveDemoUrl: "https://predictiq-frontend-r52y.onrender.com/",
+    demoStatusNote: "Live Demo Deployed on Render",
     recommendedPlatform: "Render / Railway (FastAPI + PyTorch) + PostgreSQL",
     architectureStages: [
       {
