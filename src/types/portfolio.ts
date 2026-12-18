@@ -2,7 +2,8 @@ export type ProjectSlug =
   | "sentinelai"
   | "visionguard-ai"
   | "neuralsearch"
-  | "predictiq";
+  | "predictiq"
+  | "scholargpt";
 
 export interface HighlightStat {
   label: string;

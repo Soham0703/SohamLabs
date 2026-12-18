@@ -13,7 +13,7 @@ export function ProjectsSection() {
         <SectionHeader
           index="03"
           eyebrow="Featured Systems"
-          title="Four production-structured AI/ML engineering builds."
+          title="Five production-structured AI/ML engineering builds."
           description="Inspect the architecture, evaluation methodology, and verified test results for each project in its dedicated case study."
         />
 

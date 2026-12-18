@@ -480,6 +480,128 @@ export const projectsData: ProjectItem[] = [
       ],
     },
   },
+  {
+    slug: "scholargpt",
+    index: "05",
+    title: "ScholarGPT",
+    subtitle: "AI Research Intelligence Platform for Multi-Paper RAG",
+    domain: "Multi-Hop RAG & Research Intelligence",
+    statusLabel: "Local Full-Stack Platform • Evaluated on CC BY 4.0 Corpus",
+    problemStatement:
+      "Enable researchers to analyze multiple scientific PDFs together—supporting bounded multi-hop question answering, structured cross-paper comparison, contradiction discovery, and persistent knowledge graphs with page-level citation verification.",
+    implementationSummary:
+      "Local-first research intelligence platform combining FastEmbed + FAISS dense retrieval, SQLite-versioned BM25 sparse search, Reciprocal Rank Fusion, FlashRank cross-encoder reranking, 2-hop query decomposition, an 8-dimension comparison engine, a guardrail-backed contradiction classifier, and a NetworkX knowledge graph behind a FastAPI and React 18 TypeScript workspace.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "FastEmbed (bge-small-en-v1.5)",
+      "FAISS CPU",
+      "rank-bm25",
+      "FlashRank (TinyBERT)",
+      "pypdfium2 & pdfplumber",
+      "NetworkX",
+      "SQLite (WAL)",
+      "React 18 & TypeScript",
+      "Vite & Tailwind CSS",
+      "Gemini API (Optional)",
+      "Pytest",
+    ],
+    metrics: [
+      {
+        label: "Multi-Hop Test Retrieval",
+        value: "0.9643 Macro R@10",
+        context:
+          "Phase 4A 14-q answerable test split vs 0.9286 single-pass; micro target coverage 16/17 (0.9412) vs 15/17 (0.8824)",
+      },
+      {
+        label: "Audited Test Retrieval",
+        value: "0.9286 R@5 & R@10",
+        context:
+          "Phase 3.1 3-rep Hybrid+Rerank audit (0.7083 MRR@10); BM25-only led at 0.9643 R@10 & 0.8571 MRR@10",
+      },
+      {
+        label: "Paper Comparison Audit",
+        value: "18/18 Slots • 55/55 Attr",
+        context:
+          "Phase 4B 6-case benchmark: 2/2 Not-Reported checks, 1.00 citation validity, 0.9744 lexical token-overlap support (5/195 flagged)",
+      },
+      {
+        label: "Knowledge Graph (Corpus)",
+        value: "82 Nodes • 114 Edges",
+        context:
+          "Phase 4C 5-paper CC BY 4.0 graph: 100% node/edge chunk provenance & 0.0 duplicate entity rate",
+      },
+    ],
+    testSummary:
+      "69 passing automated backend pytest cases cover PDF validation/security, BM25 SQLite trigger cache invalidation, hybrid/multi-hop retrieval bounds, 8-dimension comparison auditing, contradiction guardrails, knowledge graph cleanup invariants, and read-only evaluation artifact endpoints, alongside TypeScript typechecking and production Vite build checks.",
+    githubUrl: "https://github.com/Soham0703/ScholarGPT",
+    liveDemoUrl: null,
+    demoStatusNote: "Not deployed publicly (runs locally via FastAPI + Vite)",
+    recommendedPlatform: "Local Execution / Split Web + Container API (Not Deployed)",
+    architectureStages: [
+      {
+        step: "01",
+        title: "Security-Hardened PDF Ingestion",
+        component: "pypdfium2 + pdfplumber + Unicode Injection Scanner",
+        details: [
+          "Validates %PDF- file signatures, enforces size/page limits & deduplicates via SHA-256",
+          "Extracts page-indexed prose with selective pdfplumber tables & section-aware 380-token chunks",
+          "Flags invisible Unicode/instruction-like spans without silently deleting scientific content",
+        ],
+      },
+      {
+        step: "02",
+        title: "Hybrid Retrieval, Reranking & Multi-Hop",
+        component: "FAISS + BM25Okapi + RRF + FlashRank TinyBERT",
+        details: [
+          "Fuses 384-d FastEmbed (BAAI/bge-small-en-v1.5) cosine hits with cached BM25Okapi via RRF",
+          "Cross-encoder reranking with ms-marco-TinyBERT-L-2-v2 & graceful RRF fallback",
+          "Bounded 2-hop decomposition & bridge extraction with target-coverage completeness tracking",
+        ],
+      },
+      {
+        step: "03",
+        title: "Evidence Fencing & Deterministic Verification",
+        component: "CitationVerifier + Opt-In Gemini / Evidence-Only Router",
+        details: [
+          "Wraps retrieved text inside <untrusted_document_chunk> tags outside prompt authority",
+          "Enforces [Paper Title, p. X] page-span verification & abstains when evidence is insufficient",
+          "Defaults locally to Evidence-Only synthesis when Gemini is unconfigured, requested off, or HTTP 429",
+        ],
+      },
+      {
+        step: "04",
+        title: "Comparison, Contradiction & Knowledge Graph UI",
+        component: "FastAPI + SQLite + NetworkX + Route-Split React Workspace",
+        details: [
+          "8-dimension multi-paper matrix with explicit Not reported slots & cross-paper isolation",
+          "5-category contradiction classifier with heuristic confidence & human-review guardrails",
+          "Interactive SVG Knowledge Graph & Evaluation Lab inspecting Phase 3–4C artifacts",
+        ],
+      },
+    ],
+    deepDive: {
+      businessContext:
+        "Standard PDF chatbots rely on single-pass vector lookup and unverified summaries that conflate papers, hallucinate page numbers, or fabricate cross-paper conclusions. ScholarGPT frames multi-document literature analysis as an auditable pipeline where every claim, comparison cell, disagreement candidate, and graph edge remains traceable to exact chunks and page spans.",
+      datasetAndProcessing:
+        "Evaluated on a reproducible 5-paper Open-Access NLP/RAG corpus under CC BY 4.0 licenses (ACL Anthology: DPR, FiD, Prefix-Tuning, In-Context RALM, and RAGAS; 205 total chunks / 263,354 characters across 24 benchmark questions in eval_dataset v1.0.0: 8 dev / 16 test with 14 answerable and 2 unanswerable) plus dedicated Phase 4B (6-case comparison) and Phase 4C (8 controlled cases + 5-paper corpus) suites.",
+      featureEngineering:
+        "Combines L2-normalized 384-dimensional BAAI/bge-small-en-v1.5 ONNX embeddings (FastEmbed) with scientific tokenization for Okapi BM25 backed by SQLite corpus-version triggers. Section-aware chunking (380 target tokens, 60 overlap) preserves page_start/page_end and section headings, while Phase 4B/4C strip table-axis noise and bibliography blocks before extracting claims and canonical entities.",
+      modelArchitecture:
+        "Stage 1 runs workspace- or paper-scoped FAISS IndexFlatIP search and BM25Okapi fusion via Reciprocal Rank Fusion (rrf_k=60), followed by FlashRank TinyBERT reranking and optional bounded 2-hop subquery decomposition. Grounded QA, 8-dimension comparison, and contradiction discovery default to deterministic Evidence-Only synthesis; when a Google Gemini Free Tier API key is configured and Evidence-Only mode is disabled, ScholarGPT transmits only the current query, recent conversation turns (up to 4 turns / 300 chars each for follow-up rewriting), and budgeted retrieved PDF excerpts (<untrusted_document_chunk>) to Gemini, never forwarding document content to secondary fallback providers.",
+      evaluationMethodology:
+        "Evaluated across isolated phase artifacts in Evidence-Only mode without an LLM judge: Phase 3.1 (3 repetitions) separates cold-start overhead (103.85 ms reranker init, 68.86 ms BM25 build) from warm latencies; Phase 4A separates retrieval delta (0.9643 vs 0.9286 macro Recall@10; 16/17 vs 15/17 micro targets@10) from multi-target coverage audit; Phase 4B checks 18/18 expected slots, 55/55 attribution slots, 2/2 Not-Reported slots, and 195 cited sentences (0.9744 lexical token-overlap support, 5 cited-but-unsupported flags); Phase 4C separates 5-paper real corpus behavior (0 false direct contradictions across 12 candidates) from 8 synthetic controlled rule cases.",
+      engineeringTradeoffs:
+        "Honest ablation testing on eval_dataset v1.0.0 showed that lexical BM25-only outperformed Hybrid+Rerank on exact-term test MRR@10 (0.8571 vs 0.7083, driven by lexical phrasing overlap in the test set and TinyBERT rank shifts on passages like DPR's Related Work), and the 5-paper CC BY 4.0 corpus contains zero genuine direct contradictions—so real-corpus runs report contextual, apparent, or insufficient-evidence classifications rather than manufacturing conflicts.",
+      deploymentStack:
+        "Python 3.12 + FastAPI backend using SQLite (WAL mode with foreign keys and triggers), FAISS CPU, FastEmbed, FlashRank, pypdfium2, selective pdfplumber, and NetworkX, paired with a React 18 + TypeScript + Vite 6 + Tailwind CSS v4 frontend (route-split to a 25.84 kB main entry chunk) communicating over `/api` proxy without CORS workarounds.",
+      limitationsAndFuture: [
+        "Evaluation metrics were measured in Evidence-Only mode without an LLM judge (answer_faithfulness and answer_relevance remain unmeasured), and Phase 4B lexical claim support / Phase 4C confidence scores (deterministic_heuristic_uncalibrated) do not establish semantic entailment or calibrated probability.",
+        "eval_dataset v1.0.0 is small (8 dev / 16 test questions) with notable lexical term overlap, and Phase 4C's 1.00 controlled accuracy (c4c-01..08) reflects synthetic rule-boundary verification rather than unseen real-world generalization.",
+        "Live end-to-end runs exercised local Evidence-Only mode (Gemini fallback and HTTP 429 handling are verified via mocked unit tests), and interactive knowledge-graph canvas rendering caps at 160 nodes to avoid overlap.",
+      ],
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {

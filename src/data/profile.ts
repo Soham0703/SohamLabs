@@ -50,7 +50,7 @@ export const profileData: ProfileData = {
   heroHighlights: [
     {
       label: "Core Systems",
-      value: "4 End-to-End",
+      value: "5 End-to-End",
       detail: "Fraud, CV, RAG & Prognostics",
     },
     {
@@ -77,6 +77,6 @@ export const profileData: ProfileData = {
   qualificationSummary: [
     "B.Tech in Computer Engineering (2023–2027) at St. Vincent Pallotti College of Engineering, Nagpur.",
     "Python Programming Intern at CodSoft (June 2026), building end-to-end Scikit-learn classification and regression workflows.",
-    "Four full-stack AI/ML systems built with PyTorch, XGBoost, Scikit-learn, OpenCV, FastAPI, PostgreSQL, React, and Docker.",
+    "Five full-stack AI/ML systems built with PyTorch, XGBoost, Scikit-learn, OpenCV, FastAPI, PostgreSQL, React, and Docker.",
   ],
 };
