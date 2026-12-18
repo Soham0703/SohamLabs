@@ -52,5 +52,5 @@ export const scaleInVariants: Variants = {
 
 export const defaultViewport = {
   once: true,
-  amount: 0.18,
+  amount: "some",
 } as const;
